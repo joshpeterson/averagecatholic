@@ -1,0 +1,12 @@
+# "Network" / colophon menu in the footer (includes/_footer.html).
+- menu_name: 'Colophon'
+
+- name: 'Feeling Responsive'
+  url: 'https://phlow.github.io/feeling-responsive/'
+  class: 'network-entypo'
+  title: 'Theme: Feeling Responsive'
+
+- name: 'Jekyll'
+  url: 'https://jekyllrb.com/'
+  class: 'services-newsletter'
+  title: 'Built with Jekyll'

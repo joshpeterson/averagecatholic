@@ -1,0 +1,12 @@
+# Social media buttons shown in the footer (includes/_footer.html).
+# Uncomment and fill in as desired. `class` is an icon class, e.g. icon-twitter.
+#
+# - name: 'Twitter'
+#   url: 'https://twitter.com/averagecatholic'
+#   class: 'icon-twitter'
+#   title: 'Average Catholic on Twitter'
+#
+# - name: 'RSS'
+#   url: '/feed.xml'
+#   class: 'icon-rss'
+#   title: 'Subscribe via RSS'

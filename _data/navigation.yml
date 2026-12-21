@@ -1,0 +1,23 @@
+# Top navigation bar. Entries with `side: left` appear in the main bar;
+# `side: right` pins them to the right edge.
+#
+# Add a `dropdown:` list to turn an entry into a pull-down menu, e.g.:
+#
+#   - title: 'Shorts'
+#     url: '/shorts/'
+#     side: left
+#     dropdown:
+#       - title: 'All posts'
+#         url: '/shorts/archive/'
+#
+- title: Home
+  url: '/'
+  side: left
+
+- title: Fathers
+  url: '/fathers/'
+  side: left
+
+- title: Shorts
+  url: '/shorts/'
+  side: left

@@ -1,0 +1,10 @@
+# "Services" menu in the footer (includes/_footer.html).
+- menu_name: 'Services'
+
+- name: 'RSS'
+  url: '/feed.xml'
+  title: 'Subscribe to the RSS feed'
+
+# - name: 'Contact'
+#   url: '/contact/'
+#   title: 'Get in touch'

@@ -1,0 +1,9 @@
+# Author details, used by post metadata (_includes/_meta_information.html)
+# and the default `author:` set in _config.yml.
+# Add more authors here as needed.
+josh:
+  name: 'Josh Peterson'
+  siterole: 'writer'
+  uri:
+  email:
+  twitter:

@@ -1,0 +1,141 @@
+# ══════════════════════════════════════════════════════════════════════════
+# averagecatholic.com — Jekyll site configuration
+#
+# Theme: Feeling Responsive, pulled in as a *remote theme*:
+#   https://phlow.github.io/feeling-responsive/
+#   https://github.com/Phlow/feeling-responsive
+#
+# NOTE: A remote theme's own _config.yml is NOT merged into your site, so
+# every setting the theme's templates depend on is repeated below. The
+# theme's demo config lives at
+# https://github.com/Phlow/feeling-responsive/blob/gh-pages/_config.yml
+# ══════════════════════════════════════════════════════════════════════════
+
+# Title of your website
+title: 'Average Catholic'
+
+# The slogan describes your website and is used on the homepage in <title>
+# and other important places
+slogan: ''
+
+# Used on the homepage and in the footer for SEO — max 150 characters
+description: ''
+
+# Shown in the footer (includes/_footer.html)
+credits: '<p>Created with &hearts; with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> based on <a href="https://phlow.github.io/feeling-responsive/">Feeling Responsive</a>.</p>'
+
+# Default author of the website — see _data/authors.yml
+author: josh
+
+# The main address for absolute links, without a slash at the end
+url: 'https://averagecatholic.com'
+baseurl: ''
+
+# Points directly to the images directory to make linking images easier.
+# Create an images/ directory when you start using header/post images.
+#   Markdown example: ![Alt]({{ site.urlimg }}image.jpg)
+urlimg: 'https://averagecatholic.com/images/'
+
+# Logo (600x80 pixels). The theme ships a placeholder at assets/img/logo.png —
+# drop your own file at that path in this repo to override it.
+logo: 'logo.png'
+
+
+# ── Theme and plugins ──────────────────────────────────────────────────────
+#
+# Feeling Responsive is fetched from its default branch (gh-pages) at build
+# time by jekyll-remote-theme. Layouts/includes can be overridden by copying
+# the file into this repo at the same path.
+remote_theme: Phlow/feeling-responsive
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-paginate
+  - jekyll-feed
+
+# Blog pagination — only relevant once a blog section exists
+# paginate: 5
+# paginate_path: 'blog/page:num'
+
+
+# ── Build settings ─────────────────────────────────────────────────────────
+# The theme works best with Kramdown (table of contents support)
+markdown: kramdown
+permalink: /:categories/:title/
+highlight: rouge
+excerpt_separator: '<!--more-->'
+
+# Exclude from the production _site
+exclude:
+  - .sass-cache
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .github
+  - .ruby-version
+
+# Used in _includes/header for the html lang attribute
+language: 'en'
+
+# HTML minification used by the theme's compress layout
+compress_html:
+  clippings: all
+  comments: ['<!-- ', ' -->']
+  endings: all
+  profile: false
+  ignore:
+    envs: [development]
+
+
+# ── Defaults ───────────────────────────────────────────────────────────────
+defaults:
+  -
+    scope:
+      path: ''            # all files in the project
+      type: 'pages'
+    values:
+      show_meta: false    # hide metadata for all pages
+      comments: false
+      author: josh
+  -
+    scope:
+      path: ''
+      type: 'posts'
+    values:
+      show_meta: true     # show metadata for all posts
+      comments: false
+      author: josh
+
+
+# ── Favicons ───────────────────────────────────────────────────────────────
+# The theme ships these default icons in assets/img/ — replace them there
+# with your own to rebrand.
+favicon-32x32: 'favicon-32x32.png'
+touch-icon-192x192: 'touch-icon-192x192.png'
+apple-touch-icon-180x180-precomposed: 'apple-touch-icon-180x180-precomposed.png'
+apple-touch-icon-152x152-precomposed: 'apple-touch-icon-152x152-precomposed.png'
+apple-touch-icon-144x144-precomposed: 'apple-touch-icon-144x144-precomposed.png'
+apple-touch-icon-120x120-precomposed: 'apple-touch-icon-120x120-precomposed.png'
+apple-touch-icon-114x114-precomposed: 'apple-touch-icon-114x114-precomposed.png'
+apple-touch-icon-76x76-precomposed: 'apple-touch-icon-76x76-precomposed.png'
+apple-touch-icon-72x72-precomposed: 'apple-touch-icon-72x72-precomposed.png'
+apple-touch-icon-precomposed: 'apple-touch-icon-precomposed.png'
+msapplication_tileimage: 'msapplication_tileimage.png'
+msapplication_tilecolor: '#fabb00'
+
+
+# ── Optional integrations (uncomment and fill in when needed) ──────────────
+# Webmaster tools verification
+# google_site_verification: ''
+# bing_webmastertools_id: ''
+
+# Open Graph / Twitter — used in <head> when set
+# og_image: 'images/logo-512x.png'
+# og_locale: 'en_US'
+# socialmedia:
+#   twitter: ''
+#   facebook: ''
+
+# Google Analytics — used in _includes/_footer_scripts.html when set
+# google_analytics_tracking_id: ''
