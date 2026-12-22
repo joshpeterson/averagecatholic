@@ -74,6 +74,7 @@ exclude:
   - vendor
   - .github
   - .ruby-version
+  - _config_dev.yml
 
 # Used in _includes/header for the html lang attribute
 language: 'en'

@@ -1,0 +1,10 @@
+# Development-only overrides, layered on top of _config.yml:
+#
+#   bundle exec jekyll serve --config _config.yml,_config_dev.yml --livereload
+#
+# jekyll serve rewrites site.url to localhost automatically, but not custom
+# keys like urlimg (which the theme's header/backstretch scripts use), so
+# header and post images would otherwise point at the production domain and
+# fail to load in local development.
+url: 'http://localhost:4000'
+urlimg: 'http://localhost:4000/images/'
