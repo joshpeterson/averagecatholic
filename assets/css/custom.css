@@ -1,0 +1,50 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Custom site styles for averagecatholic.com
+   Loaded AFTER the theme's stylesheet (see _includes/_head.html override),
+   so these rules win at equal specificity.
+
+   TOC
+   - Text masthead (title + tagline, shrink-to-fit on small screens)
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Text masthead: big title in IM Fell English, sepia ink over the photo,
+   with an optional .masthead-subtitle tagline (EB Garamond italic).
+
+   Both use clamp() so the type scales down with the viewport instead of
+   spilling out of the fixed-height masthead box on narrow screens. */
+#masthead-with-text .masthead-title {
+    color: #4E3629;
+    text-shadow: 0 1px 3px rgba(245, 239, 223, 0.6);
+    font-size: clamp(1.5rem, 7vw, 3.375rem); /* 24px … 54px */
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+#masthead-with-text .masthead-subtitle {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(0.95rem, 3.4vw, 1.3rem); /* ~15px … 21px */
+    line-height: 1.35;
+    margin-top: 0.5rem;
+    color: #4E3629;
+    text-shadow: 0 1px 3px rgba(245,239,223,0.6);
+    overflow-wrap: break-word;
+}
+
+/* The theme gives #masthead-with-text a fixed height per breakpoint
+   (220px / 300px / 330px). If the text needs more room, grow the box
+   instead of letting content spill past the header image — backstretch
+   resizes the background with the container. min-height keeps the
+   designed size when the text is short. */
+#masthead-with-text {
+    height: auto;
+    min-height: 220px;
+}
+
+@media screen and (min-width: 641px) {
+    #masthead-with-text { min-height: 300px; }
+}
+
+@media screen and (min-width: 1025px) {
+    #masthead-with-text { min-height: 330px; }
+}

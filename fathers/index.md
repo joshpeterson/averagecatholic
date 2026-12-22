@@ -8,7 +8,6 @@ title: 'Voice of the Fathers'
 permalink: '/fathers/'
 header:
   title: 'Voice of the Fathers'
-style: '#masthead-with-text { color: #4E3629; }'
 ---
 
 <!-- Voice of the Fathers content goes here. -->

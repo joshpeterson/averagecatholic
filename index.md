@@ -7,9 +7,8 @@ permalink: /index.html
 homepage: true
 header:
   image_fullwidth: header_homepage.jpg
-  title: 'Average Catholic'
-# Sepia ink over the photo; light halo keeps it readable on any background
-style: '#masthead-with-text { color: #4E3629; text-shadow: 0 1px 3px rgba(245,239,223,0.6); }'
+  title: "Average Catholic"
+  subtitle: "Lord, to whom shall we go? You have words of eternal life."
 ---
 
 <!-- Homepage content goes here. The `frontpage` layout also renders the
