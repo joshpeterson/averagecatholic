@@ -110,20 +110,13 @@ defaults:
 
 
 # ── Favicons ───────────────────────────────────────────────────────────────
-# The theme ships these default icons in assets/img/ — replace them there
-# with your own to rebrand.
+# Site icons in assets/img/ (plus favicon.ico at the repo root for legacy
+# /favicon.ico requests). icon-512.png is wired up via site.webmanifest.
 favicon-32x32: 'favicon-32x32.png'
-touch-icon-192x192: 'touch-icon-192x192.png'
-apple-touch-icon-180x180-precomposed: 'apple-touch-icon-180x180-precomposed.png'
-apple-touch-icon-152x152-precomposed: 'apple-touch-icon-152x152-precomposed.png'
-apple-touch-icon-144x144-precomposed: 'apple-touch-icon-144x144-precomposed.png'
-apple-touch-icon-120x120-precomposed: 'apple-touch-icon-120x120-precomposed.png'
-apple-touch-icon-114x114-precomposed: 'apple-touch-icon-114x114-precomposed.png'
-apple-touch-icon-76x76-precomposed: 'apple-touch-icon-76x76-precomposed.png'
-apple-touch-icon-72x72-precomposed: 'apple-touch-icon-72x72-precomposed.png'
-apple-touch-icon-precomposed: 'apple-touch-icon-precomposed.png'
-msapplication_tileimage: 'msapplication_tileimage.png'
-msapplication_tilecolor: '#fabb00'
+touch-icon-192x192: 'icon-192.png'
+apple-touch-icon-180x180-precomposed: 'apple-touch-icon.png'
+msapplication_tileimage: 'icon-192.png'
+msapplication_tilecolor: '#4E3629'
 
 
 # ── Optional integrations (uncomment and fill in when needed) ──────────────
