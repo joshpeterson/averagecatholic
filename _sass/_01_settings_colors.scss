@@ -1,0 +1,155 @@
+@charset "utf-8";
+/* LOCAL OVERRIDE of the theme's _sass/_01_settings_colors.scss
+   https://github.com/Phlow/feeling-responsive/blob/gh-pages/_sass/_01_settings_colors.scss
+   "Old document" palette: parchment, sepia ink, aged leather and brass.
+   Replacing this file changes colors site-wide; re-sync with upstream if
+   you ever need new theme color hooks.
+
+   TOC – Color Variables
+
+   - Basics
+   - Corporate Identity Colorpalette
+   - Foundation Color Variables
+   - Grey Scale (warmed to sepia)
+   - Topbar-Navigation
+   - Footer
+   - Code
+
+*/
+
+
+
+/* Basics
+------------------------------------------------------------------- */
+
+$text-color         : #3B3025; // sepia ink
+$body-font-color    : $text-color;
+$body-bg            : #F5EFDF; // parchment
+
+
+
+/* Corporate Identity Colorpalette — "old document"
+------------------------------------------------------------------- */
+
+$ci-1               : #4E3629; // dark sepia brown (leather/ink)
+$ci-2               : #8C6D46; // aged leather
+$ci-3               : #C9A66B; // antique gold / aged paper accent
+$ci-4               : #A0663A; // sienna
+$ci-5               : #7B2D26; // wax-seal red
+$ci-6               : #B08D57; // old brass
+
+
+
+/* Foundation Color Variables
+------------------------------------------------------------------- */
+
+$primary-color      : $ci-1;
+$secondary-color    : $ci-6;
+$alert-color        : $ci-5;
+$success-color      : #6B7A3F; // olive
+$warning-color      : $ci-4;
+$info-color         : $ci-1;
+
+
+
+/* Grey Scale — warmed to keep everything sepia-toned
+------------------------------------------------------------------- */
+
+$grey-1             : #EAE3D5;
+$grey-2             : #DDD4C3;
+$grey-3             : #D0C6B2;
+$grey-4             : #C3B8A1;
+$grey-5             : #B3A88F;
+$grey-6             : #A69B82;
+$grey-7             : #998E75;
+$grey-8             : #8C8068;
+$grey-9             : #756952;
+$grey-10            : #685C46;
+$grey-11            : #5B503B;
+$grey-12            : #4E4430;
+$grey-13            : #413826;
+$grey-14            : #342C1C;
+$grey-15            : #272013;
+$grey-16            : #1A1408;
+
+
+
+/* Topbar-Navigation
+------------------------------------------------------------------- */
+
+$topbar-bg-color    : $body-bg;
+$topbar-bg          : $topbar-bg-color;
+
+$topbar-dropdown-toggle-color: $ci-1;
+
+$topbar-link-color  : $text-color;
+$topbar-link-color-hover: $text-color;
+$topbar-link-color-active: $text-color;
+$topbar-link-color-active-hover: $text-color;
+
+$topbar-dropdown-label-color: $ci-2;
+$topbar-dropdown-link-bg-hover: $ci-6;
+
+$topbar-link-bg-active: $ci-6;   // Active Navigation Link
+$topbar-link-bg-hover: $ci-6;
+$topbar-link-bg-active-hover: $ci-3;
+
+$topbar-dropdown-bg: $ci-6;      // Background Mobile Navigation
+$topbar-dropdown-link-color: #241B12;
+$topbar-dropdown-link-bg: $ci-3;
+
+$topbar-menu-link-color-toggled: $ci-1;
+$topbar-menu-icon-color-toggled: $ci-1;
+$topbar-menu-link-color: $text-color;
+$topbar-menu-icon-color: $text-color;
+$topbar-menu-link-color-toggled: $ci-6;
+$topbar-menu-icon-color-toggled: $ci-6;
+
+
+
+/* Footer
+------------------------------------------------------------------- */
+
+$footer-bg          : $ci-1;    // dark leather
+$footer-color       : $body-bg;
+$footer-link-color  : $ci-3;
+
+$subfooter-bg       : #33241B;
+$subfooter-color    : #A98F6E;
+$subfooter-link-color: #A98F6E;
+
+
+
+/* Code
+------------------------------------------------------------------- */
+
+$code-background-color: scale-color($secondary-color, $lightness: 70%);
+
+$highlight-background: #F5EFDF;
+$highlight-comment: #999988;
+$highlight-error: #a61717;
+$highlight-comment-special: #999999;
+$highlight-deleted: #000000;
+$highlight-error-2: #aa0000;
+$highlight-literal-string: #d14;
+$highlight-literal-number: #009999;
+$highlight-name-attribut: #008080;
+$highlight-error-background: #e3d2d2;
+$highlight-generic-deleted: #ffdddd;
+$highlight-generic-deleted-specific: #ffaaaa;
+$highlight-generic-inserted: #ddffdd;
+$highlight-generic-inserted-specific: #aaffaa;
+$highlight-generic-output: #888888;
+$highlight-generic-prompt: #555555;
+$highlight-subheading: #aaaaaa;
+$highlight-keyword-type: #445588;
+$highlight-name-builtin: #0086B3;
+$highlight-name-class: #445588;
+$highlight-name-entity: #800080;
+$highlight-name-exception: #990000;
+$highlight-name-function: #990000;
+$highlight-name-namespace: #555555;
+$highlight-name-tag: #000080;
+$highlight-text-whitespace: #bbbbbb;
+$highlight-literal-string-regex: #009926;
+$highlight-literal-string-symbol: #990073;
