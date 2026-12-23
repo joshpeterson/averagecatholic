@@ -9,14 +9,15 @@
 
 /* ── Voice of the Fathers reading experience ──────────────────────────── */
 
-/* Fathers pages (books, authors, section home/about) use Merriweather
+/* Fathers and shorts pages (books, authors, section pages) use Merriweather
    throughout — the voice-of-the-fathers site font. Book pages carry
-   body.book-page (layout format), the others body.fathers-page (layout
-   format or page body_class front matter, via the default.html override).
-   The top navigation and footer stay in EB Garamond so site chrome
-   remains consistent across sections. */
+   body.book-page (layout format); the others body.fathers-page /
+   body.shorts-page (layout format or page body_class front matter, via
+   the default.html override). The top navigation and footer stay in
+   EB Garamond so site chrome remains consistent across sections. */
 body.book-page,
-body.fathers-page {
+body.fathers-page,
+body.shorts-page {
     font-family: "Merriweather", Georgia, "Times New Roman", serif;
     font-size: 16px; /* Merriweather runs larger than Garamond at 17px */
 }
@@ -24,13 +25,17 @@ body.book-page h1, body.book-page h2, body.book-page h3,
 body.book-page h4, body.book-page h5, body.book-page h6,
 body.fathers-page h1, body.fathers-page h2, body.fathers-page h3,
 body.fathers-page h4, body.fathers-page h5, body.fathers-page h6,
+body.shorts-page h1, body.shorts-page h2, body.shorts-page h3,
+body.shorts-page h4, body.shorts-page h5, body.shorts-page h6,
 body.fathers-page .masthead-title {
     font-family: "Merriweather", Georgia, "Times New Roman", serif;
 }
 body.book-page #navigation,
 body.fathers-page #navigation,
+body.shorts-page #navigation,
 body.book-page #footer,
-body.fathers-page #footer {
+body.fathers-page #footer,
+body.shorts-page #footer {
     font-family: "EB Garamond", Georgia, "Times New Roman", serif;
     font-size: 17px;
 }
@@ -193,6 +198,64 @@ body.fathers-page #footer {
     color: #7B2D26;
 }
 
+/* ── Bible Shorts (posts) ─────────────────────────────────────────────── */
+
+/* Scripture reference line under the story title */
+.scripture-reference {
+    font-style: italic;
+    color: #8C6D46;
+    margin: -0.4rem 0 1rem;
+    font-size: 1.05rem;
+}
+
+/* Story image with its credit (classic paintings, sepia-framed like the
+   site's other imagery) */
+figure.post-image {
+    margin: 0 0 2rem;
+}
+figure.post-image img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #C9A66B;
+    box-shadow: 0 2px 6px rgba(62, 46, 33, 0.25);
+    filter: sepia(0.35) contrast(0.95);
+    border-radius: 2px;
+}
+figure.post-image figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #8C6D46;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* Story prose: inherits the section's Merriweather (Foundation pins p at
+   1rem globally, so restore inheritance — same fix as .book-content) */
+.post-content p,
+.post-content li,
+.post-content blockquote {
+    font-size: inherit;
+}
+
+/* Blockquotes: the theme decorates them with oversized » « guillemets
+   that overlap the text — replace with a simple gold left rule. */
+.post-content blockquote,
+.book-content blockquote {
+    position: static;
+    margin: 1.5rem 0 1.5rem 1.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid #C9A66B;
+    font-style: italic;
+    color: #5B503B;
+}
+.post-content blockquote:before,
+.post-content blockquote:after,
+.book-content blockquote:before,
+.book-content blockquote:after {
+    display: none;
+    content: none;
+}
+
 /* Small screens: bottom bar instead of side rail */
 @media screen and (max-width: 640px) {
     .book-tools {
@@ -273,13 +336,24 @@ body.fathers-page #footer {
     }
 }
 
-/* Section home: author cards (like the voice-of-the-fathers homepage) —
-   responsive grid, image on top, name and book count below. */
+/* Section home: author/story cards (like the voice-of-the-fathers
+   homepage) — three columns on wide screens, two on medium, stacked on
+   small. Shared by /fathers/ and /shorts/. */
 .author-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     margin-top: 2rem;
+}
+@media screen and (max-width: 1024px) {
+    .author-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 640px) {
+    .author-cards {
+        grid-template-columns: 1fr;
+    }
 }
 a.author-card {
     display: block;
@@ -316,6 +390,12 @@ a.author-card:focus {
     margin: 0;
     font-style: italic;
     color: #8C6D46;
+    /* the theme hyphenates all paragraphs — disable it so card teasers
+       wrap whole words instead of breaking with "-" */
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
 }
 
 /* Clickable book cards on the author page (like the voice-of-the-fathers

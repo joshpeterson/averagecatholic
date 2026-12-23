@@ -119,6 +119,7 @@ defaults:
       show_meta: true     # show metadata for all posts
       comments: false
       author: josh
+      header: false       # no masthead on story pages
   -
     scope:
       path: ''            # author bios: clean reading pages

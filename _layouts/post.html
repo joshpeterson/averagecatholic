@@ -1,0 +1,47 @@
+---
+layout: default
+format: shorts-page
+---
+{% comment %}
+*
+* Post layout for the Bible Shorts (_posts/, imported from blaise).
+* Renders title, scripture reference, tags, the story image with its
+* credit (image filename derives from the post's path, as on blaise),
+* and the story itself. RefTagger turns scripture references in the
+* text into hoverable links.
+*
+{% endcomment %}
+<div class="row t30">
+	<div class="medium-8 medium-offset-2 end columns">
+		<article itemscope itemtype="http://schema.org/BlogPosting">
+			<header>
+				<h1 itemprop="name headline">{{ page.title | escape }}</h1>
+				{% if page.reference %}
+				<p class="scripture-reference">{{ page.reference }}</p>
+				{% endif %}
+			</header>
+
+			{% assign image_name = page.path | remove: "_posts/" | remove: ".md" | append: ".jpg" %}
+			{% assign image_path = "/assets/images/" | append: image_name %}
+			{% assign image_file = site.static_files | where: "path", image_path | first %}
+			{% if image_file %}
+			<figure class="post-image">
+				<img src="{{ image_file.path }}" alt="Image for: {{ page.title | escape }}">
+				{% if page.image_credit %}
+				<figcaption>{{ page.image_credit }}</figcaption>
+				{% endif %}
+			</figure>
+			{% endif %}
+
+			<div class="post-content" itemprop="articleBody">
+				{{ content }}
+			</div>
+		</article>
+
+		<p class="text-center t60 b60 no-print">
+			<a href="/shorts/" class="button small radius">&laquo; All Bible Shorts</a>
+		</p>
+	</div><!-- /.medium-8.columns -->
+</div><!-- /.row -->
+
+{% include _reftagger.html %}

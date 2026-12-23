@@ -1,0 +1,32 @@
+{% comment %}
+*
+* RefTagger (https://reftagger.com/) — automatically turns Bible references
+* in page text into hoverable links. Configuration carried over from the
+* blaise site (RSV translation), with the tooltip styled to match the
+* old-document palette. Include this on any page that should get
+* reference tagging, e.g. from the shorts section pages and post layout.
+*
+{% endcomment %}
+<script>
+	var refTagger = {
+		settings: {
+			bibleVersion: 'RSV',
+			roundCorners: true,
+			customStyle: {
+				heading: {
+					backgroundColor: '#4E3629',
+					color: '#F5EFDF',
+					fontFamily: '"EB Garamond", Georgia, serif',
+					fontSize: '14px'
+				},
+				body: {
+					backgroundColor: '#F5EFDF',
+					color: '#3B3025',
+					fontFamily: '"EB Garamond", Georgia, serif',
+					fontSize: '14px'
+				}
+			}
+		}
+	};
+</script>
+<script src="https://api.reftagger.com/v2/RefTagger.js" async></script>
