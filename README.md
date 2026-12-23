@@ -13,12 +13,21 @@ Planned structure:
 ## Local development
 
 ```sh
-bundle install
-bundle exec jekyll serve
+./serve.sh
 ```
 
-Then open <http://localhost:4000>. Use `bundle exec jekyll serve --livereload`
-to auto-refresh on changes.
+Then open <http://localhost:4000>. The script runs Jekyll with the dev
+config overlay (`--config _config.yml,_config_dev.yml`) and livereload —
+the overlay points `url` and `urlimg` at localhost so styles, the header
+image, and links all work locally.
+
+**Don't prefix the dev server with `JEKYLL_ENV=production`** — that's
+only for production builds (`JEKYLL_ENV=production bundle exec jekyll
+build`). Serving with it makes every page link to
+`https://averagecatholic.com`, so the local site renders unstyled.
+
+Config changes (`_config.yml`, `_config_dev.yml`) require a restart;
+content, layout, and data-file changes reload automatically.
 
 ## How the theme works
 

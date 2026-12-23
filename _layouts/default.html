@@ -1,0 +1,34 @@
+---
+layout: compress
+---
+{% comment %}
+*
+* LOCAL OVERRIDE of the theme's _layouts/default.html
+* (https://github.com/Phlow/feeling-responsive/blob/gh-pages/_layouts/default.html)
+*
+* Change vs. upstream: the <body> class also includes `page.body_class`,
+* so any page can opt into page-scoped styling via front matter
+* (e.g. `body_class: fathers-page`). Re-sync this file if you ever need
+* other upstream changes to it.
+*
+{% endcomment %}
+<!doctype html>
+<html class="no-js" lang="{% if site.language == nil %}en{% else %}{{ site.language }}{% endif %}">
+<head>
+	{% include _head.html %}
+</head>
+<body id="top-of-page" class="{{ layout.format }} {{ page.body_class }}">
+	{% unless page.skip_boilerplate %}
+	{% include _navigation.html %}
+	{% endunless %}
+
+	{% include _masthead.html %}
+	{{ content }}
+
+	{% unless page.skip_boilerplate %}
+	{% include _footer.html %}
+	{% endunless %}
+
+	{% include _footer_scripts.html %}
+</body>
+</html>

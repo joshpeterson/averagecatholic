@@ -7,6 +7,347 @@
    - Text masthead (title + tagline, shrink-to-fit on small screens)
    ───────────────────────────────────────────────────────────────────────── */
 
+/* ── Voice of the Fathers reading experience ──────────────────────────── */
+
+/* Fathers pages (books, authors, section home/about) use Merriweather
+   throughout — the voice-of-the-fathers site font. Book pages carry
+   body.book-page (layout format), the others body.fathers-page (layout
+   format or page body_class front matter, via the default.html override).
+   The top navigation and footer stay in EB Garamond so site chrome
+   remains consistent across sections. */
+body.book-page,
+body.fathers-page {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-size: 16px; /* Merriweather runs larger than Garamond at 17px */
+}
+body.book-page h1, body.book-page h2, body.book-page h3,
+body.book-page h4, body.book-page h5, body.book-page h6,
+body.fathers-page h1, body.fathers-page h2, body.fathers-page h3,
+body.fathers-page h4, body.fathers-page h5, body.fathers-page h6,
+body.fathers-page .masthead-title {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+}
+body.book-page #navigation,
+body.fathers-page #navigation,
+body.book-page #footer,
+body.fathers-page #footer {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+}
+
+/* Epistle prose: Merriweather (the voice-of-the-fathers site font).
+   --book-font-scale is toggled by the Aa button in the book layout.
+   Foundation pins p at 1rem globally, which defeats inheritance — so
+   paragraphs (and lists) inside the prose are set back to inherit,
+   letting the Aa toggle scale body text, not just headings. */
+.book-content {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-size: calc(1.05rem * var(--book-font-scale, 1));
+    line-height: 1.75;
+}
+.book-content p,
+.book-content li,
+.book-content blockquote {
+    font-size: inherit;
+}
+.book-content h2 {
+    margin-top: 2.5rem;
+}
+
+/* Floating book tools: vertical rail on the right edge of the screen
+   (desktop), full-width bottom bar on small screens. */
+.book-tools {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 40;
+}
+.book-tool {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0; /* Foundation adds margin-bottom to <button>s — kills the even spacing */
+    border-radius: 50%;
+    background: #F5EFDF;
+    border: 1px solid #C9A66B;
+    color: #4E3629;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(62, 46, 33, 0.3);
+    cursor: pointer;
+    text-decoration: none;
+}
+.book-tool:hover,
+.book-tool:focus {
+    background: #C9A66B;
+    color: #33241B;
+}
+.book-tool .book-tool-aa {
+    font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+/* Tooltips (desktop only) — like the voice-of-the-fathers site: slide in
+   from the right with a small arrow pointing at the button. */
+.book-tool .tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    background: #4E3629;
+    color: #F5EFDF;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 50;
+    pointer-events: none;
+}
+.book-tool .tooltip::before {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 6px 0 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent transparent #4E3629;
+}
+.book-tool:hover .tooltip,
+.book-tool:focus .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Audio modal: opened by the 🎧 tool, styled to match the site.
+   The audio element is upgraded by the theme's mediaelement player
+   (mediaplayer: true default for books). */
+.audio-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(51, 36, 27, 0.7);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.audio-modal.open {
+    display: flex;
+}
+.audio-modal-dialog {
+    position: relative;
+    background: #F5EFDF;
+    border: 1px solid #C9A66B;
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(26, 18, 8, 0.45);
+    max-width: 480px;
+    width: 100%;
+    padding: 1.5rem 1.5rem 1.25rem;
+}
+.audio-modal-title {
+    margin: 0 0 0.25rem;
+    font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+    font-size: 1.35rem;
+    color: #4E3629;
+}
+.audio-modal-byline {
+    margin: 0 0 1rem;
+    font-style: italic;
+    color: #8C6D46;
+}
+.audio-modal-close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.7rem;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #4E3629;
+    cursor: pointer;
+    padding: 0.25rem;
+    margin: 0;
+}
+.audio-modal-close:hover,
+.audio-modal-close:focus {
+    color: #7B2D26;
+}
+
+/* Small screens: bottom bar instead of side rail */
+@media screen and (max-width: 640px) {
+    .book-tools {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 0 14px;
+        background: #F5EFDF;
+        border-top: 1px solid #C9A66B;
+        box-shadow: 0 -2px 10px rgba(62, 46, 33, 0.25);
+    }
+    .book-tool {
+        width: 48px;
+        height: 48px;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+    .book-tool .tooltip {
+        display: none;
+    }
+    /* Keep the bar from covering the last lines of text */
+    body.book-page {
+        padding-bottom: 90px;
+    }
+}
+
+/* Printing an epistle: clean pages, no site chrome or tools — matches the
+   voice-of-the-fathers print layout (2cm page margins, black on white,
+   prose at 12pt). The @bottom-center page counter is paged-media CSS:
+   honored by tools like Prince/WeasyPrint, ignored by browser print
+   engines — browsers print their own page numbers via the print
+   dialog's "Headers and footers" option. */
+@media print {
+    #navigation,
+    #masthead-with-text,
+    #footer,
+    #subfooter,
+    #up-to-top,
+    .book-tools,
+    .audio-modal,
+    .back-to-author {
+        display: none !important;
+    }
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+    .book-content {
+        font-size: 12pt;
+    }
+    .book-content h2 {
+        break-after: avoid;      /* chapter headings never dangle at a page bottom */
+    }
+    .book-content p {
+        orphans: 3;
+        widows: 3;
+    }
+    /* Foundation's print styles append each link's URL in parentheses —
+       the voice-of-the-fathers site printed clean links, so suppress it. */
+    body.book-page a[href]::after,
+    body.fathers-page a[href]::after {
+        content: none !important;
+    }
+    @page {
+        margin: 2cm;
+    }
+    @page {
+        @bottom-center {
+            content: "Page " counter(page) " of " counter(pages);
+            font-size: 12px;
+            color: #666;
+        }
+    }
+}
+
+/* Section home: author cards (like the voice-of-the-fathers homepage) —
+   responsive grid, image on top, name and book count below. */
+.author-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+a.author-card {
+    display: block;
+    background: #FBF6EA;
+    border: 1px solid #C9A66B;
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(62, 46, 33, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+a.author-card:hover,
+a.author-card:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(62, 46, 33, 0.3);
+    border-color: #B08D57;
+}
+.author-card-image {
+    display: block;
+    width: 100%;
+    height: 192px;
+    object-fit: cover;
+    filter: sepia(0.35) contrast(0.95);
+}
+.author-card-body {
+    padding: 0.9rem 1.2rem 1.1rem;
+}
+.author-card-body h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.3rem;
+    color: #4E3629;
+}
+.author-card-body p {
+    margin: 0;
+    font-style: italic;
+    color: #8C6D46;
+}
+
+/* Clickable book cards on the author page (like the voice-of-the-fathers
+   site): parchment rectangles with an antique gold frame. */
+.book-cards {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem; /* breathing room below the biography now that
+                         there is no "Writings" heading */
+}
+a.book-card {
+    display: block;
+    padding: 0.9rem 1.2rem;
+    background: #FBF6EA;
+    border: 1px solid #C9A66B;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(62, 46, 33, 0.15);
+    text-decoration: none;
+}
+a.book-card:hover,
+a.book-card:focus {
+    background: #EFE5CE;
+    border-color: #B08D57;
+}
+a.book-card h3 {
+    margin: 0;
+    color: #4E3629;
+}
+a.book-card:hover h3 {
+    color: #33241B;
+}
+
 /* Text masthead: big title in IM Fell English, sepia ink over the photo,
    with an optional .masthead-subtitle tagline (EB Garamond italic).
 

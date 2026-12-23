@@ -27,6 +27,18 @@ credits: '<p>Created with &hearts; with <a href="https://jekyllrb.com/" target="
 # Default author of the website — see _data/authors.yml
 author: josh
 
+# ── Voice of the Fathers content (imported from voice-of-the-fathers) ──────
+# Authors and their writings live in _authors/ and _books/. Book pages get
+# the flat URL scheme /fathers/<author-slug>/<book-slug>/ via :path (the
+# directory + file name inside _books/, slugified).
+collections:
+  authors:
+    output: true
+    permalink: /fathers/:name/
+  books:
+    output: true
+    permalink: /fathers/:path/
+
 # The main address for absolute links, without a slash at the end
 url: 'https://averagecatholic.com'
 baseurl: ''
@@ -107,6 +119,23 @@ defaults:
       show_meta: true     # show metadata for all posts
       comments: false
       author: josh
+  -
+    scope:
+      path: ''            # author bios: clean reading pages
+      type: 'authors'
+    values:
+      show_meta: false
+      comments: false
+      header: false
+  -
+    scope:
+      path: ''            # books: clean reading pages with audio
+      type: 'books'
+    values:
+      show_meta: false
+      comments: false
+      header: false
+      mediaplayer: true   # loads the theme's mediaelement player assets
 
 
 # ── Favicons ───────────────────────────────────────────────────────────────

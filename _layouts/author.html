@@ -1,0 +1,32 @@
+---
+layout: default
+format: fathers-page
+---
+{% comment %}
+*
+* Author layout for the Voice of the Fathers collection (_authors/).
+* Renders the name, biography, and book cards.
+*
+{% endcomment %}
+<div class="row t30">
+	<div class="medium-8 medium-offset-2 end columns">
+		<article>
+			<header>
+				<h1>{{ page.title }}</h1>
+			</header>
+
+			{{ content }}
+
+			{% assign author_books = site.books | where: "author", page.title | sort: "order" %}
+			{% unless author_books == empty %}
+			<div class="book-cards">
+				{% for book in author_books %}
+				<a class="book-card" href="{{ book.url | prepend: site.baseurl }}">
+					<h3>{{ book.title }}</h3>
+				</a>
+				{% endfor %}
+			</div><!-- /.book-cards -->
+			{% endunless %}
+		</article>
+	</div><!-- /.medium-8.columns -->
+</div><!-- /.row -->

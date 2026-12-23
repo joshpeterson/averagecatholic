@@ -1,0 +1,132 @@
+---
+layout: default
+format: book-page
+---
+{% comment %}
+*
+* Book layout for the Voice of the Fathers collection (_books/).
+* Renders the epistle with a byline link to the author and, when a
+* matching narration file exists in assets/sounds/<author>/<title>.mp3,
+* an audio player (the theme's mediaelement assets load via the
+* `mediaplayer: true` default for the books collection in _config.yml).
+*
+* Also renders a floating tool rail (right side on desktop, bottom bar
+* on small screens): about the author, print, listen, download, and a
+* font-size toggle for the prose — styled in custom.css (.book-tools,
+* .book-content).
+*
+{% endcomment %}
+{% assign author_doc = site.authors | where: "title", page.author | first %}
+
+<div class="row t30">
+	<div class="medium-8 medium-offset-2 end columns">
+		<article itemscope itemtype="http://schema.org/Book">
+			<header>
+				<h1 itemprop="name">{{ page.title }}</h1>
+				{% if author_doc %}
+				<p class="subheadline">By <a href="{{ author_doc.url | prepend: site.baseurl }}">{{ page.author }}</a></p>
+				{% else %}
+				<p class="subheadline">By {{ page.author }}</p>
+				{% endif %}
+			</header>
+
+			{% assign audio_dir = page.author | slugify %}
+			{% assign audio_name = page.title | slugify | append: ".mp3" %}
+			{% assign audio_path = "/assets/sounds/" | append: audio_dir | append: "/" | append: audio_name %}
+			{% assign audio_file = site.static_files | where: "path", audio_path | first %}
+
+			<div class="book-content" itemprop="text">
+				{{ content }}
+			</div>
+		</article>
+
+		{% if author_doc %}
+		<p class="text-center t60 b60 back-to-author no-print">
+			<a href="{{ author_doc.url | prepend: site.baseurl }}" class="button small radius">&laquo; All writings by {{ page.author }}</a>
+		</p>
+		{% endif %}
+	</div><!-- /.medium-8.columns -->
+</div><!-- /.row -->
+
+<nav class="book-tools no-print" aria-label="Book tools">
+	{% if author_doc %}
+	<a class="book-tool" href="{{ author_doc.url | prepend: site.baseurl }}" aria-label="About the author">
+		<span>🖋️</span>
+		<span class="tooltip">About the author</span>
+	</a>
+	{% endif %}
+	<button class="book-tool" type="button" onclick="window.print()" aria-label="Print this book">
+		<span>🖨️</span>
+		<span class="tooltip">Print this book</span>
+	</button>
+	{% if audio_file %}
+	<button class="book-tool" type="button" onclick="openAudioModal()" aria-label="Listen to the narration">
+		<span>🎧</span>
+		<span class="tooltip">Listen to audio narration</span>
+	</button>
+	<a class="book-tool" href="{{ audio_file.path }}" download aria-label="Download the narration">
+		<span>⬇️</span>
+		<span class="tooltip">Download audio file</span>
+	</a>
+	{% endif %}
+	<button class="book-tool" type="button" onclick="toggleBookFontScale()" aria-label="Change text size">
+		<span class="book-tool-aa">Aa</span>
+		<span class="tooltip">Change text size</span>
+	</button>
+</nav><!-- /.book-tools -->
+
+{% if audio_file %}
+<div class="audio-modal no-print" id="audio-modal" role="dialog" aria-modal="true" aria-label="Listen to {{ page.title | escape }}">
+	<div class="audio-modal-dialog">
+		<button class="audio-modal-close" type="button" onclick="closeAudioModal()" aria-label="Close">&times;</button>
+		<h2 class="audio-modal-title">{{ page.title }}</h2>
+		<p class="audio-modal-byline">By {{ page.author }}</p>
+		<audio controls preload="none" style="width:100%">
+			<source src="{{ audio_file.path }}" type="audio/mpeg">
+			Your browser does not support audio playback.
+		</audio>
+	</div>
+</div><!-- /.audio-modal -->
+{% endif %}
+
+<script>
+	function openAudioModal() {
+		var m = document.getElementById('audio-modal');
+		if (m) { m.classList.add('open'); }
+	}
+	function closeAudioModal() {
+		var m = document.getElementById('audio-modal');
+		if (!m) { return; }
+		m.classList.remove('open');
+		var a = m.querySelector('audio');
+		if (a) { try { a.pause(); } catch (e) { /* not loaded */ } }
+	}
+	document.addEventListener('DOMContentLoaded', function () {
+		var m = document.getElementById('audio-modal');
+		if (!m) { return; }
+		m.addEventListener('click', function (e) {
+			if (e.target === m) { closeAudioModal(); }
+		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape') { closeAudioModal(); }
+		});
+	});
+</script>
+
+<script>
+	function toggleBookFontScale() {
+		var content = document.querySelector('.book-content');
+		if (!content) return;
+		var current = parseFloat(content.style.getPropertyValue('--book-font-scale') || '1');
+		var next = current >= 1.5 ? 1 : current + 0.25;
+		content.style.setProperty('--book-font-scale', next);
+		try { localStorage.setItem('bookFontScale', String(next)); } catch (e) { /* private mode */ }
+	}
+	document.addEventListener('DOMContentLoaded', function () {
+		var content = document.querySelector('.book-content');
+		if (!content) return;
+		var saved = null;
+		try { saved = localStorage.getItem('bookFontScale'); } catch (e) { /* private mode */ }
+		if (saved) { content.style.setProperty('--book-font-scale', saved); }
+	});
+</script>
