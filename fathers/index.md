@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: page-fullwidth
 title: "Voice of the Fathers"
 permalink: "/fathers/"
 body_class: fathers-page
