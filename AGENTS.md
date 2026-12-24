@@ -100,6 +100,23 @@ Audio narration: place MP3s at
 the relative path as **`path`**, not `relative_path`) and render a player
 automatically when the file exists.
 
+**Generating narration audio**: `tools/tts.py` (from the voice-of-the-fathers
+repo) synthesizes a book's markdown into an MP3 via the InWorld TTS API.
+
+```sh
+INWORLD_API_KEY=… python3 tools/tts.py _books/<author-slug>/<book-slug>.md
+```
+
+Requires `requests` (system python3 has it), `ffmpeg`, and the
+`INWORLD_API_KEY` env var. It parses `## Chapter` headings, synthesizes
+≤2000-char chunks with the voice given by `--voice-id` (default Graham),
+and writes the MP3 to `assets/sounds/<author-slug>/<book-slug>.mp3` —
+mirroring the input path, which is exactly where the book layout's
+auto-detection looks. So the full recipe for a new book with audio:
+create `_books/<author-slug>/<book-slug>.md` (slugged paths — the script
+and the URL/audio conventions all depend on it), run the script, and the
+player appears on the page automatically.
+
 New sections should: get a nav entry in `_data/navigation.yml`, a
 `<section>-page` body class, cards on the section home, and clean reading
 pages — mirroring the existing sections.
