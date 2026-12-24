@@ -256,6 +256,30 @@ figure.post-image figcaption {
     content: none;
 }
 
+/* Homepage mission statement (front matter `intro:`, rendered above the
+   widgets by the frontpage layout override) */
+.frontpage-intro {
+    text-align: center;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: #5B503B;
+    max-width: 46rem;
+    margin: 2.5rem auto 0;
+    padding: 0 1rem;
+}
+/* Foundation pins p at 1rem globally — restore inheritance (recurring quirk) */
+.frontpage-intro p {
+    font-size: inherit;
+}
+@media screen and (max-width: 640px) {
+    .frontpage-intro {
+        font-size: 1.2rem; /* ~20px on phones; desktop keeps 1.6rem */
+    }
+}
+.frontpage-intro p:last-child {
+    margin-bottom: 0;
+}
+
 /* Small screens: bottom bar instead of side rail */
 @media screen and (max-width: 640px) {
     .book-tools {

@@ -9,8 +9,17 @@ header:
   image_fullwidth: header_homepage.jpg
   title: "Average Catholic"
   subtitle: "Lord, to whom shall we go? You have words of eternal life."
----
 
-<!-- Homepage content goes here. The `frontpage` layout also renders the
-     latest blog posts automatically once posts exist, plus optional
-     `widget1`/`widget2`/`widget3` and `callforaction` front matter. -->
+intro: "In an increasingly complex and hectic world, what is the average
+Catholic to do? Thousands of years of tradition, teaching, and practice are here
+to help."
+
+widget1:
+  title: "🎙️ Voice of the Fathers"
+  url: "/fathers/"
+  text: "Read and listen to writings from the early church fathers."
+widget2:
+  title: "🕰️ Bible Shorts"
+  url: "/shorts/"
+  text: "Compelling stories for the short attention span."
+---

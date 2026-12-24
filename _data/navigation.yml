@@ -21,3 +21,7 @@
 - title: Shorts
   url: '/shorts/'
   side: left
+
+- title: Contact
+  url: '/contact/'
+  side: right

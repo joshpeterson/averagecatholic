@@ -12,17 +12,21 @@
 # ══════════════════════════════════════════════════════════════════════════
 
 # Title of your website
-title: 'Average Catholic'
+title: "Average Catholic"
 
 # The slogan describes your website and is used on the homepage in <title>
 # and other important places
-slogan: ''
+slogan: ""
 
 # Used on the homepage and in the footer for SEO — max 150 characters
-description: ''
+description: ""
+
+# Footer "About This Site" paragraph (raw HTML allowed — links etc.).
+# Falls back to `description` above when unset.
+footer_info: 'The content of this site is <a href="https://github.com/joshpeterson/averagecatholic">open source</a>.'
 
 # Shown in the footer (includes/_footer.html)
-credits: '<p>Created with &hearts; with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> based on <a href="https://phlow.github.io/feeling-responsive/">Feeling Responsive</a>.</p>'
+credits: '<p>Created with &hearts; by <a href="mailto:josh.peterson@hey.com">Josh Peterson</a>.</p>'
 
 # Default author of the website — see _data/authors.yml
 author: josh
@@ -40,18 +44,17 @@ collections:
     permalink: /fathers/:path/
 
 # The main address for absolute links, without a slash at the end
-url: 'https://averagecatholic.com'
-baseurl: ''
+url: "https://averagecatholic.com"
+baseurl: ""
 
 # Points directly to the images directory to make linking images easier.
 # Create an images/ directory when you start using header/post images.
 #   Markdown example: ![Alt]({{ site.urlimg }}image.jpg)
-urlimg: 'https://averagecatholic.com/images/'
+urlimg: "https://averagecatholic.com/images/"
 
 # Logo (600x80 pixels). The theme ships a placeholder at assets/img/logo.png —
 # drop your own file at that path in this repo to override it.
-logo: 'logo.png'
-
+logo: "logo.png"
 
 # ── Theme and plugins ──────────────────────────────────────────────────────
 #
@@ -69,13 +72,12 @@ plugins:
 # paginate: 5
 # paginate_path: 'blog/page:num'
 
-
 # ── Build settings ─────────────────────────────────────────────────────────
 # The theme works best with Kramdown (table of contents support)
 markdown: kramdown
 permalink: /:categories/:title/
 highlight: rouge
-excerpt_separator: '<!--more-->'
+excerpt_separator: "<!--more-->"
 
 # Exclude from the production _site
 exclude:
@@ -92,66 +94,58 @@ exclude:
   - _config_dev.yml
 
 # Used in _includes/header for the html lang attribute
-language: 'en'
+language: "en"
 
 # HTML minification used by the theme's compress layout
 compress_html:
   clippings: all
-  comments: ['<!-- ', ' -->']
+  comments: ["<!-- ", " -->"]
   endings: all
   profile: false
   ignore:
     envs: [development]
 
-
 # ── Defaults ───────────────────────────────────────────────────────────────
 defaults:
-  -
-    scope:
-      path: ''            # all files in the project
-      type: 'pages'
+  - scope:
+      path: "" # all files in the project
+      type: "pages"
     values:
-      show_meta: false    # hide metadata for all pages
+      show_meta: false # hide metadata for all pages
       comments: false
       author: josh
-  -
-    scope:
-      path: ''
-      type: 'posts'
+  - scope:
+      path: ""
+      type: "posts"
     values:
-      show_meta: true     # show metadata for all posts
+      show_meta: true # show metadata for all posts
       comments: false
       author: josh
-      header: false       # no masthead on story pages
-  -
-    scope:
-      path: ''            # author bios: clean reading pages
-      type: 'authors'
+      header: false # no masthead on story pages
+  - scope:
+      path: "" # author bios: clean reading pages
+      type: "authors"
     values:
       show_meta: false
       comments: false
       header: false
-  -
-    scope:
-      path: ''            # books: clean reading pages with audio
-      type: 'books'
+  - scope:
+      path: "" # books: clean reading pages with audio
+      type: "books"
     values:
       show_meta: false
       comments: false
       header: false
-      mediaplayer: true   # loads the theme's mediaelement player assets
-
+      mediaplayer: true # loads the theme's mediaelement player assets
 
 # ── Favicons ───────────────────────────────────────────────────────────────
 # Site icons in assets/img/ (plus favicon.ico at the repo root for legacy
 # /favicon.ico requests). icon-512.png is wired up via site.webmanifest.
-favicon-32x32: 'favicon-32x32.png'
-touch-icon-192x192: 'icon-192.png'
-apple-touch-icon-180x180-precomposed: 'apple-touch-icon.png'
-msapplication_tileimage: 'icon-192.png'
-msapplication_tilecolor: '#4E3629'
-
-
+favicon-32x32: "favicon-32x32.png"
+touch-icon-192x192: "icon-192.png"
+apple-touch-icon-180x180-precomposed: "apple-touch-icon.png"
+msapplication_tileimage: "icon-192.png"
+msapplication_tilecolor: "#4E3629"
 # ── Optional integrations (uncomment and fill in when needed) ──────────────
 # Webmaster tools verification
 # google_site_verification: ''
