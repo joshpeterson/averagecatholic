@@ -20,7 +20,7 @@ speak as a result. Mary reacts differently.
 
 Luke 1:28 is the only place an angel does not call someone by name (compare this to
 the greeting Gabriel has for Zechariah in Luke 1:13, for example). The Greek used
-for “full of grace” is special. Luke also refers to Steven like this (Acts 6:8),
+for “full of grace” is special. Luke also refers to Stephen like this (Acts 6:8),
 but the Greek is different. For Mary, the wording implies that she always “has
 been” and “is now” full of grace.
 

@@ -12,7 +12,7 @@ In just a moment, what starts as a normal encounter can change your life forever
 ## Background
 
 Jesus was in Jerusalem and traveled back to Galilee to avoid the Jewish leaders. He
-stopped in Samaria, when Jews normally traveled a longer route along the Jordan
+stopped in Samaria, though Jews normally traveled a longer route along the Jordan
 river to avoid Samaria. In 2 Kings 17:24-31 we learn that the Assyrians conquered
 the northern kingdom and then settled other people in it. The Jews of the south
 considered the Samaritans traitors to the faith. The journey is about 40 miles.
@@ -21,7 +21,7 @@ Jesus arrives at noon.
 ## Finding a bride at the well
 
 Three places in the Old Testament important people find a wife at the well:
-* Issac (Genesis 24:10-67)
+* Isaac (Genesis 24:10-67)
 * Jacob (Genesis 29:1-30)
 * Moses (Exodus 2:15-21)
 
@@ -35,7 +35,7 @@ The word here for “living” could also mean “flowing”. The woman thinks i
 realize Jesus means “living”.
 
 In the Old Testament, the blessings of the Lord are often represented as
-life-giving water (Is 12:3; 44:3, Ezek 47:1-2, Zech 14:8). And of course Baptism is
+life-giving water (Is 12:3; 44:3; Ezek 47:1-2; Zech 14:8). And of course Baptism is
 about water - Jesus’ disciples had just been baptizing at the end of John 3.
 
 ## Husbands

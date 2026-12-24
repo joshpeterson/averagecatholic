@@ -42,7 +42,7 @@ To be children of God!
 
 ## Jesus is Lord
 
-Read Phil 2:5-11. Paul is clearing saying that Jesus is God. But more than that,
+Read Phil 2:5-11. Paul is clearly saying that Jesus is God. But more than that,
 what does it look like for God to become a man? Everyone thought he would be a
 powerful leader, slaying enemies and bringing justice. He did that, but by becoming
 a servant! Jesus was not hiding God throughout his life, he was revealing Him! The

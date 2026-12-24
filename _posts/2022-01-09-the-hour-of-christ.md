@@ -13,7 +13,7 @@ phrase mean?
 ## Background
 
 We find "the hour" listed at least 20 times in the Gospel of John, and pretty much
-no where in the other three Gospels. This odd turn of phrase is used by John to tie
+nowhere in the other three Gospels. This odd turn of phrase is used by John to tie
 together a liturgical theme that unites the first half of his Gospel (chapters
 1-12) with the second half (chapters 13 and later).
 
@@ -26,7 +26,7 @@ he does plan to provide wine when it does come.
 
 ## The hour and the worship
 
-During his conversation with the [Samaritan woman](/the-woman-at-the-well/) in John
+During his conversation with the [Samaritan woman](/shorts/the-woman-at-the-well/) in John
 4:21 Jesus says the hour is coming, and is now here when people will worship in
 spirit and truth - a new way of worshiping that will unite Jews and Samaritans.
 
@@ -40,7 +40,7 @@ only be heard in Jewish synagogues, but it will be heard even by the dead!
 
 Jesus discusses his coming glorification, again called his "hour" (John 12:20-27) by
 using the image of a grain of wheat that dies and yields more fruit - wheat or, in
-others words, bread. All of this in response to a simple question from some Greeks
+other words, bread. All of this in response to a simple question from some Greeks
 who want to speak with him!
 
 ## The hour has come

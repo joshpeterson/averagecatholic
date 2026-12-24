@@ -18,19 +18,19 @@ In Philippians 2 Paul is refuting three different claims against Jesus
 2. He was disobedient to the Jewish law
 3. He was cursed because he hung on a tree
 
-In arguing for Jesus divinity as the Messiah, Paul also gives us a glimpse of what
-is means for divinity to become human - what the incarnation is all about.
+In arguing for Jesus' divinity as the Messiah, Paul also gives us a glimpse of what
+it means for divinity to become human - what the incarnation is all about.
 
 ## Claims of divinity
 
 Jesus did claim to be divine during his earthly ministry. However, he did it
-subtly, not shouting from the roof tops or calling a press conference. After
+subtly, not shouting from the rooftops or calling a press conference. After
 healing someone on the sabbath, in John 5:17 Jesus clearly claimed he was God. And
 his opponents clearly understood this claim (John 5:18), now planning to kill him.
 
 ## Disobedience to the Jewish law
 
-Jesus understood the 613 commandments of the Jewish different from the leaders of
+Jesus understood the 613 commandments of the Jewish law differently from the leaders of
 his day. Witness Matthew 12:1-2 - he allowed his disciples to pick grain on the
 sabbath to eat. Again he claims divinity here as well, "For the Son of man is lord
 of the sabbath." (Matthew 12:8).
